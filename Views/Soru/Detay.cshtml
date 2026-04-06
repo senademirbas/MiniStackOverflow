@@ -1,0 +1,40 @@
+﻿@model MiniStackOverflow.Models.Soru
+
+@{
+    ViewData["Title"] = "Soru Detayı";
+
+    var cevaplar = ViewBag.Cevaplar as List<MiniStackOverflow.Models.Cevap>;
+}
+
+<h2>@Model.Baslik</h2>
+<p>@Model.Icerik</p>
+<hr />
+<h3>Cevaplar</h3>
+<h4>Cevaplar</h4>
+
+@if (cevaplar == null || cevaplar.Count == 0)
+{
+    <p>Henüz cevap yok.</p>
+}
+else
+{
+    foreach (var cevap in cevaplar)
+    {
+        <div class="card mb-2 p-2">
+               <p>@cevap.Icerik</p>
+               <small class="text-muted">Cevaplayan: @cevap.Kullanici_Fk</small>
+               <small>@cevap.OlusturulmaTarihi</small>
+        </div>
+    }
+}
+
+<hr />
+<h4>Cevap Ver</h4>
+<form asp-action="CevapEkle" asp-controller="Soru" method="post">
+    <input type="hidden" name="soruId" value="@Model.Id" />
+    <div class="mb-3">
+        <label for="icerik">Cevap İçeriği</label>
+        <textarea name="icerik" class="form-control" rows="4"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Cevap Gönder</button>
+</form>

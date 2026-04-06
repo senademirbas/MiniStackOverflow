@@ -1,0 +1,36 @@
+﻿@model MiniStackOverflow.Models.Soru
+
+@{
+        ViewData["Title"] = "Soru Ekle";
+        
+}
+
+<h2>Soru Ekle</h2>
+
+<form asp-action="Ekle" asp-controller="Soru" method="post">
+
+    <div class="mb-3">
+        <label>Başlık</label>
+        <input asp-for="Baslik" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>İçerik</label>
+        <textarea asp-for="Icerik" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Kullanıcı Id</label>
+        <input asp-for="Kullanici_Fk" class="form-control" />
+    </div>
+
+    <div> 
+        <label>Kategori Id</label>
+        <input asp-for="Kategori_Fk" class="form-control" /> 
+
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+
+
+</form>
